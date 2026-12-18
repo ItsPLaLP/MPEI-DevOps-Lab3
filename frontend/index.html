@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Московская афиша</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Московская афиша</h1>
+      <p>Выберите мероприятия и скачайте их расписание в календарь.</p>
+    </header>
+
+    <section class="toolbar" aria-label="Поиск мероприятий">
+      <form id="search-form">
+        <label for="search">Поиск по названию или описанию</label>
+        <div class="search-row">
+          <input id="search" name="q" type="search" placeholder="Например, концерт">
+          <button type="submit">Найти</button>
+          <button id="reset-search" class="button-secondary" type="button">Сбросить</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="selection" aria-live="polite">
+      <span>Выбрано событий: <strong id="selected-count">0</strong></span>
+      <div class="selection-actions">
+        <button id="clear-selection" class="button-secondary" type="button" disabled>Очистить выбор</button>
+        <button id="export-ics" type="button" disabled>Скачать ICS</button>
+      </div>
+    </section>
+
+    <section class="status-area" aria-live="polite">
+      <p id="message">Загружаем мероприятия…</p>
+      <button id="retry" class="button-secondary" type="button" hidden>Повторить</button>
+    </section>
+
+    <section id="events" class="events" aria-label="Список мероприятий"></section>
+
+    <nav id="pagination" class="pagination" aria-label="Страницы мероприятий" hidden>
+      <button id="previous" class="button-secondary" type="button">Назад</button>
+      <span>Страница <strong id="page-number">1</strong></span>
+      <button id="next" class="button-secondary" type="button">Вперёд</button>
+    </nav>
+
+    <footer class="footer">
+      Время мероприятий показано по Москве. Данные загружаются из учебного Backend.
+    </footer>
+  </main>
+</body>
+</html>
